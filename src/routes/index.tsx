@@ -60,6 +60,9 @@ function Home() {
                 <Link to="/join">{t("Become a Member ")}<ArrowRight className="size-4" /></Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="h-12 border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
+                <a href="https://medkonet-daily-recall.lovable.app/admin">Take Quiz</a>
+              </Button>
+              <Button size="lg" variant="outline" asChild className="h-12 border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
                 <Link to="/community">{t("Explore Our Community")}</Link>
               </Button>
             </div>
