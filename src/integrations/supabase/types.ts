@@ -21,6 +21,7 @@ export type Database = {
           granted_by: string | null
           is_protected: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -54,6 +55,7 @@ export type Database = {
           user_id: string
           whatsapp_number: string
         }
+        ComputedFields: never
         Insert: {
           application_status?: Database["public"]["Enums"]["application_status"]
           course: string
@@ -105,15 +107,16 @@ export type Database = {
           action: string
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           target_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
         }
@@ -121,7 +124,7 @@ export type Database = {
           action?: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
         }
@@ -131,7 +134,7 @@ export type Database = {
         Row: {
           created_at: string
           description: string
-          details: Json
+          details: NonNullable<Json>
           file_path: string | null
           id: string
           kind: string
@@ -140,10 +143,11 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
-          details?: Json
+          details?: NonNullable<Json>
           file_path?: string | null
           id?: string
           kind: string
@@ -155,7 +159,7 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string
-          details?: Json
+          details?: NonNullable<Json>
           file_path?: string | null
           id?: string
           kind?: string
@@ -169,21 +173,22 @@ export type Database = {
       member_pages: {
         Row: {
           intro: string
-          sections: Json
+          sections: NonNullable<Json>
           slug: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           intro: string
-          sections?: Json
+          sections?: NonNullable<Json>
           slug: string
           title: string
           updated_at?: string
         }
         Update: {
           intro?: string
-          sections?: Json
+          sections?: NonNullable<Json>
           slug?: string
           title?: string
           updated_at?: string
@@ -199,6 +204,7 @@ export type Database = {
           onboarded_by: string | null
           rejection_reason: string
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           invited_at?: string | null
@@ -236,6 +242,7 @@ export type Database = {
           updated_by: string | null
           whatsapp_link: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           invitation_template?: string
@@ -261,19 +268,20 @@ export type Database = {
       pending_registrations: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           email: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           email: string
           user_id: string
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           email?: string
           user_id?: string
         }
@@ -286,6 +294,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -307,6 +316,7 @@ export type Database = {
           key: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -336,6 +346,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -389,6 +400,7 @@ export type Database = {
           university_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string
           created_at?: string
@@ -439,6 +451,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           assigned_at?: string | null
@@ -492,6 +505,7 @@ export type Database = {
           university_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string
           category: string
@@ -532,6 +546,7 @@ export type Database = {
         Row: {
           name: string
         }
+        ComputedFields: never
         Insert: {
           name: string
         }
@@ -556,6 +571,7 @@ export type Database = {
           section: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           current_value: string
           default_value: string
@@ -602,6 +618,7 @@ export type Database = {
           updated_by: string | null
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -637,6 +654,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -665,6 +683,7 @@ export type Database = {
           token_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -698,8 +717,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_membership_summary: { Args: never; Returns: Json }
-      approved_whatsapp_link: { Args: never; Returns: string }
+      admin_membership_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      approved_whatsapp_link: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       auth_user_status: {
         Args: { _email: string }
         Returns: {
@@ -707,7 +732,10 @@ export type Database = {
           user_id: string
         }[]
       }
-      can_read_academic_content: { Args: never; Returns: boolean }
+      can_read_academic_content: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       complete_registration: {
         Args: { _dev_mode: boolean; _user_id: string }
         Returns: string
@@ -748,16 +776,34 @@ export type Database = {
         Args: { _new?: Json; _typed: string; _university_id?: string }
         Returns: number
       }
-      member_onboarding_status: { Args: never; Returns: boolean }
+      member_onboarding_status: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       membership_reports: {
         Args: { _from?: string; _period?: string; _to?: string }
         Returns: Json
       }
-      registration_is_open: { Args: never; Returns: boolean }
-      representative_allowlist_admin: { Args: never; Returns: Json }
-      representative_context: { Args: never; Returns: Json }
-      representative_directory: { Args: never; Returns: Json }
-      representative_programme_on: { Args: never; Returns: boolean }
+      registration_is_open: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      representative_allowlist_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      representative_context: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      representative_directory: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      representative_programme_on: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       representative_review_proposal: {
         Args: {
           _action: string
@@ -773,12 +819,15 @@ export type Database = {
         Args: { _id: string; _note?: string; _status: string }
         Returns: undefined
       }
-      representative_welcome_list: { Args: never; Returns: Json }
+      representative_welcome_list: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       set_member_whatsapp_visibility: {
         Args: { _show: boolean }
         Returns: undefined
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       university_matching_queue: {
         Args: { _page?: number; _q?: string }
