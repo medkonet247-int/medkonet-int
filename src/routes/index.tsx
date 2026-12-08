@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Container, SectionHeading, Card } from "@/components/site/Page";
 import homePhoto from "@/assets/medkonet-home-photo.webp.asset.json";
 import { seo } from "@/lib/seo";
+import { getQuizLinkDestination } from "@/lib/quiz-access";
+import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -45,6 +47,8 @@ const VISION = [
 
 function Home() {
   const t = useSiteText("home");
+  const { state, loading } = useSession();
+  const quizDestination = getQuizLinkDestination(state, loading);
   return (
     <>
       <section className="relative isolate overflow-hidden bg-hero text-navy-foreground">
@@ -60,7 +64,11 @@ function Home() {
                 <Link to="/join">{t("Become a Member ")}<ArrowRight className="size-4" /></Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="h-12 border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
-                <a href="https://medkonet-daily-recall.lovable.app/admin">Take Quiz</a>
+                {quizDestination.kind === "quiz" ? (
+                  <a href={quizDestination.href}>Take Quiz</a>
+                ) : (
+                  <Link to="/join">Take Quiz</Link>
+                )}
               </Button>
               <Button size="lg" variant="outline" asChild className="h-12 border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
                 <Link to="/community">{t("Explore Our Community")}</Link>

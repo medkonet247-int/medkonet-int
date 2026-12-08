@@ -17,3 +17,4 @@
 - Member WhatsApp visibility is managed separately from invitation settings so existing membership mutations cannot reset its explicit opt-in state.
 - Site wording uses a fixed catalog and one identity-scoped cached bundle with original defaults; RLS limits member rows and immutable definitions plus a database trigger enforce audited text-only administrator edits.
 - University directory and reporting use authenticated aggregate RPCs; matching is an atomic administrator-confirmed operation preserving typed names and review metadata. Representative preparation is admin-only data without access-granting roles or appointment controls.
+- The Home quiz button checks the shared membership state; the separate quiz app owns direct-URL access control.
